@@ -3,6 +3,7 @@ using CriaderosDePollos.Application.Dtos.Login;
 using CriaderosDePollos.Entities.MicrosoftIdentity;
 using CriaderosDePollos.Services.AuthServices;
 using CriaderosDePollos.WebApi.Configurations;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -29,6 +30,8 @@ namespace CriaderosDePollos.WebApi.Controllers.Identity
 
         [HttpPost]
         [Route("Register")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = RolesDelSistema.Admin)]
+
         public async Task<IActionResult> RegistrarUsuario([FromBody] UserRegistroRequestDto user)
         {
             if (ModelState.IsValid)
