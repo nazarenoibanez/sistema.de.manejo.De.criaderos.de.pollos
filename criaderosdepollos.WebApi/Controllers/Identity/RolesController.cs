@@ -1,8 +1,10 @@
-﻿using CriaderosDePollos.WebApi.Configurations;
+﻿using CriaderosDePollos.Application.Dtos.Identity.Roles;
+using CriaderosDePollos.WebApi.Configurations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using RolIdentity = CriaderosDePollos.Entities.MicrosoftIdentity.Role;
 using UsuarioIdentity = CriaderosDePollos.Entities.MicrosoftIdentity.User;
 
